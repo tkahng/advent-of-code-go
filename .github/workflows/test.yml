@@ -1,0 +1,22 @@
+name: test
+
+# Run on every push to any branch, and on every pull request.
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Read the Go version from go.mod so CI always matches what you use locally.
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      # Same command as `make gotest`. -race catches data races in the
+      # concurrent code; -v prints each test name, so a failing case is easy to spot.
+      - name: Run tests
+        run: go test -v -race ./...
