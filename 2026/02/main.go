@@ -10,22 +10,54 @@ import (
 var input string
 
 func main() {
-	a := CalculateProgramDistance(input)
+	a := CalculateProgramMaxDistance(input)
 	fmt.Println(a)
 }
 
 func CalculateProgramDistance(input string) int {
 	const ring = "roygbv"
-	n := len(ring)
+	ringSize := len(ring)
 	currIdx, moves := 0, 0
 	for i := 0; i < len(input); i++ {
-		targetIndex := strings.IndexByte(ring, input[i])
-		if targetIndex < 0 {
+		targetIdx := strings.IndexByte(ring, input[i])
+		if targetIdx < 0 {
 			continue
 		}
-		d := (targetIndex-currIdx-1+n)%n + 1
+		d := (targetIdx-currIdx-1+ringSize)%ringSize + 1
 		moves += d
-		currIdx = targetIndex
+		currIdx = targetIdx
+	}
+	return moves
+}
+
+func CalculateProgramMaxDistance(program string) int {
+	const ring = "roygbv"
+	n := len(ring)
+	var counts [6]int
+	for i := 0; i < len(program); i++ {
+		if p := strings.IndexByte(ring, program[i]); p >= 0 {
+			counts[p]++
+		}
+	}
+
+	curr, moves := 0, 0
+	for range n {
+		best, bestD := -1, 0
+		for p := range n {
+			if counts[p] == 0 {
+				continue
+			}
+			if d := (p-curr-1+n)%n + 1; d > bestD {
+				best = p
+				bestD = d
+			}
+		}
+		if best < 0 {
+			break
+		}
+		moves += bestD + (counts[best]-1)*n
+		counts[best] = 0
+		curr = best
 	}
 	return moves
 }
