@@ -12,24 +12,24 @@ func TestCalculateProgramDistance(t *testing.T) {
 		want  int
 	}{
 		{
-			name:  "example",
+			name:  "example1",
 			input: "roygbv",
 			want:  11,
 		},
 		{
-			name:  "example",
+			name:  "example2",
 			input: "vbgyor",
 			want:  30,
 		},
 		{
-			name:  "example",
+			name:  "example3",
 			input: "vvvvvv",
 			want:  35,
 		},
 		{
 			name:  "actual",
 			input: input,
-			want:  3268,
+			want:  3686,
 		},
 	}
 	for _, tt := range tests {
